@@ -95,9 +95,10 @@ export class AppComponent implements OnInit {
 
 
   fetchWelcomeMessageEn() {
-    this.httpClient.get<string>('http://localhost:8080/api/welcome-messageEn').subscribe(
-      (welcomeMsgEn: string) => {
-        this.welcomeMessageEn = welcomeMsgEn;
+    this.httpClient.get('http://localhost:8080/api/welcome-messageEn', { responseType: 'text' })
+      .subscribe(
+        (welcomeMsgEn: string) => {
+          this.welcomeMessageEn = welcomeMsgEn;
       },
       (error) => {
         console.error('OOPS ERROR FETChING ENGLISH WELCOME MESSAGE', error);
@@ -107,9 +108,10 @@ export class AppComponent implements OnInit {
   }
 
   fetchWelcomeMessageFr() {
-    this.httpClient.get<string>('http://localhost:8080/api/welcome-messageFr').subscribe(
-      (welcomeMsgFr: string) => {
-        this.welcomeMessageFr = welcomeMsgFr;
+    this.httpClient.get('http://localhost:8080/api/welcome-messageFr', { responseType: 'text' })
+      .subscribe(
+        (welcomeMsgFr: string) => {
+          this.welcomeMessageFr = welcomeMsgFr;
       },
       (error) => {
         console.error('OOPS ERROR FETChING FRENCH WELCOME MESSAGE', error);
