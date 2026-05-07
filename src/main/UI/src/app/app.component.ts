@@ -59,6 +59,7 @@ export class AppComponent implements OnInit {
       rooms => {
         console.log(Object.values(rooms)[0]);
         this.rooms = <Room[]>Object.values(rooms)[0];
+        this.rooms.forEach( room => {room.priceEuro = room.price; room.priceCAD = room.price;})
       }
     );
   }
@@ -135,6 +136,8 @@ export interface Room{
   id:string;
   roomNumber:string;
   price:string;
+  priceEuro:string;
+  priceCAD:string;
   links:string;
 
 }
