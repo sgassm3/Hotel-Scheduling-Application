@@ -17,7 +17,7 @@ public class TimezoneController {
 
     @GetMapping("/Timezone")
     public String getTimeConverson() {
-        String timeConv1 = timezoneConversion.getTimezoneConversion();
-        return  timeConv1;
+        String timeConv = timezoneConversion.getTimezoneConversion();
+        return  timeConv;
     }
 }

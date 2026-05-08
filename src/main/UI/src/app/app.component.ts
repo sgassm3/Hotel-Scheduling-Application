@@ -30,6 +30,7 @@ export class AppComponent implements OnInit {
   currentCheckOutVal!: string;
   welcomeMessageEn: string = '';
   welcomeMessageFr: string = '';
+  timesConvert: string = '';
 
   ngOnInit() {
     this.roomsearch = new FormGroup({
@@ -39,6 +40,7 @@ export class AppComponent implements OnInit {
 
     this.fetchWelcomeMessageEn();
     this.fetchWelcomeMessageFr();
+    this.fetchTimezoneConversion();
 
 
     //     this.rooms=ROOMS;
@@ -119,6 +121,19 @@ export class AppComponent implements OnInit {
 
       }
     );
+  }
+
+  fetchTimezoneConversion() {
+    this.httpClient.get('http://localhost:8080/api/Timezone', { responseType: 'text' })
+      .subscribe(
+        (times: string) => {
+          this.timesConvert = times;
+        },
+        (error) => {
+          console.error('OOPS ERROR FETChING TIMEZONE CONVERSION', error);
+
+        }
+      );
   }
 }
 
