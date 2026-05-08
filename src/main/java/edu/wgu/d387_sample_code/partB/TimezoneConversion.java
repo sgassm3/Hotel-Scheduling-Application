@@ -28,7 +28,7 @@ public class TimezoneConversion {
         String mountain = zonedDateTime.withZoneSameInstant(zMountain).format(formatter);
         String utc = zonedDateTime.withZoneSameInstant(zUTC).format(formatter);
 
-        return eastern + " ET, " + mountain + " MT, " + utc + " UTC";
+        return "Times: " + eastern + " ET, " + mountain + " MT," + utc + " UTC";
 
 
     }
