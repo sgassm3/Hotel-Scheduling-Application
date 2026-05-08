@@ -1,7 +1,7 @@
 FROM ubuntu:latest
-LABEL authors="Skyler"
+LABEL authors="skyler"
 
-FROM openjdk:latest
+FROM eclipse-temurin:21-jdk-jammy
 
 WORKDIR /app
 
