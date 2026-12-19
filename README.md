@@ -1,29 +1,76 @@
-<strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
+# Landon Hotel Booking Demo
 
-# WESTERN GOVERNORS UNIVERSITY 
-## D387 – ADVANCED JAVA
-Welcome to Advanced Java! This is an opportunity for students to write multithreaded object-oriented code using Java frameworks and determine how to deploy software applications using cloud services.
+A full stack hotel booking demo built with Angular and Spring Boot. The application presents a hotel website where visitors can search for rooms by check-in and check-out dates, view room prices in multiple currencies, and submit a reservation. It also displays welcome messages in English and French and shows the current time in Eastern, Mountain, and UTC time zones.
 
-FOR SPECIFIC TASK INSTRUCTIONS AND REQUIREMENTS FOR THIS ASSESSMENT, PLEASE REFER TO THE COURSE PAGE.
-## BASIC INSTRUCTIONS
-For this assessment, you will modify a Spring application with a Java back end and an Angular front end to include multithreaded language translation, a message at different time zones, and currency exchange. Then, build a Docker image of the current multithreaded Spring application and containerize it using the supporting documents provided in this task.
+## Features
 
+- Hotel landing page with room, dining, and amenities information
+- Room availability search and reservation requests
+- Room prices displayed in USD, CAD, and EUR
+- English and French welcome messages served by the backend
+- Current time displayed across three time zones
+- Docker image support for running the packaged Spring Boot application
 
-## SUPPLEMENTAL RESOURCES 
-1.	How to clone a project to IntelliJ using Git?
+## Technology
 
-> Ensure that you have Git installed on your system and that IntelliJ is installed using [Toolbox](https://www.jetbrains.com/toolbox-app/). Make sure that you are using version 2022.3.2. Once this has been confirmed, click the clone button and use the 'IntelliJ IDEA (HTTPS)' button. This will open IntelliJ with a prompt to clone the proejct. Save it in a safe location for the directory and press clone. IntelliJ will prompt you for your credentials. Enter in your WGU Credentials and the project will be cloned onto your local machine.  
+- Java 17 and Spring Boot
+- Spring Web, Spring Data JPA, and Bean Validation
+- H2 and MySQL database dependencies
+- Angular 14 and TypeScript
+- Maven and Docker
 
-2. How to create a branch and start Development?
+## Run locally
 
-- GitLab method
-> Press the '+' button located near your branch name. In the dropdown list, press the 'New branch' button. This will allow you to create a name for your branch. Once the branch has been named, you can select 'Create Branch' to push the branch to your repository.
+### Prerequisites
 
-- IntelliJ method
-> In IntelliJ, Go to the 'Git' button on the top toolbar. Select the new branch option and create a name for the branch. Make sure checkout branch is selected and press create. You can now add a commit message and push the new branch to the local repo.
+- JDK 17
+- Node.js and npm
+- Angular CLI 14
+- Maven (or use the included Maven wrapper)
 
-## SUPPORT
-If you need additional support, please navigate to the course page and reach out to your course instructor.
-## FUTURE USE
-Take this opportunity to create or add to a simple resume portfolio to highlight and showcase your work for future use in career search, experience, and education!
+Install the Angular dependencies and build the frontend:
 
+```bash
+cd src/main/UI
+npm install
+npm run build
+```
+
+From the project root, package and run the Spring Boot application:
+
+```bash
+./mvnw package
+java -jar target/D387_sample_code-0.0.2-SNAPSHOT.jar
+```
+
+On Windows, use `mvnw.cmd package` in place of `./mvnw package`.
+
+Once the server is running, open [http://localhost:8080](http://localhost:8080).
+
+## Docker
+
+After packaging the application, build and run the Docker image from the project root:
+
+```bash
+docker build -t landon-hotel .
+docker run --rm -p 8080:8080 landon-hotel
+```
+
+## API overview
+
+The backend exposes these application endpoints:
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/welcome-messageEn` | English welcome message |
+| `GET` | `/api/welcome-messageFr` | French welcome message |
+| `GET` | `/api/Timezone` | Current Eastern, Mountain, and UTC times |
+| `GET` | `/room/reservation/v1` | Search available rooms |
+| `POST` | `/room/reservation/v1` | Submit a reservation request |
+
+## Project structure
+
+- `src/main/UI` - Angular frontend
+- `src/main/java` - Spring Boot application and REST API
+- `src/main/resources` - application configuration, localized messages, and packaged frontend assets
+- `src/main/Dockerfile` and `Dockerfile` - Docker build definitions
