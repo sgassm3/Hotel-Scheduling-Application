@@ -1,4 +1,4 @@
-# Landon Hotel Booking Demo
+# The Skyler Inn Booking Demo
 
 A full stack hotel booking demo built with Angular and Spring Boot. The application presents a hotel website where visitors can search for rooms by check-in and check-out dates, view room prices in multiple currencies, and submit a reservation. It also displays welcome messages in English and French and shows the current time in Eastern, Mountain, and UTC time zones.
 
@@ -52,8 +52,8 @@ Once the server is running, open [http://localhost:8080](http://localhost:8080).
 After packaging the application, build and run the Docker image from the project root:
 
 ```bash
-docker build -t landon-hotel .
-docker run --rm -p 8080:8080 landon-hotel
+docker build -t skyler-inn .
+docker run --rm -p 8080:8080 skyler-inn
 ```
 
 ## API overview
