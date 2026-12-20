@@ -54,7 +54,7 @@ Once the server is running, open [http://localhost:8080](http://localhost:8080).
 
 ## Testing
 
-Run the backend unit and repository tests from the project root:
+Run the backend unit, repository, and HTTP API integration tests from the project root. The integration tests use an isolated in-memory H2 database:
 
 ```bash
 ./mvnw -Dexec.skip=true test
