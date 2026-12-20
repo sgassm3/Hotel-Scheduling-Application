@@ -1,0 +1,42 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/main/UI/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: src/main/UI
+        run: npm ci
+
+      - name: Build Angular frontend
+        working-directory: src/main/UI
+        run: npm run build
+
+      - name: Build and test Spring Boot application
+        run: bash ./mvnw --batch-mode -Dexec.skip=true verify

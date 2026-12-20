@@ -19,6 +19,10 @@ A full stack hotel booking demo built with Angular and Spring Boot. The applicat
 - Angular 14 and TypeScript
 - Maven and Docker
 
+## Continuous integration
+
+The GitHub Actions workflow in `.github/workflows/ci.yml` installs the Angular dependencies, builds the frontend, and runs the Maven verification phase on pushes and pull requests.
+
 ## Run locally
 
 ### Prerequisites
