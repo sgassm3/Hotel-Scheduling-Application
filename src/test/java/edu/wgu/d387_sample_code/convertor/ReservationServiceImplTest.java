@@ -15,10 +15,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -45,6 +48,15 @@ class ReservationServiceImplTest {
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
                 () -> reservationService.createReservation(request));
+
+        assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
+        verifyNoInteractions(roomRepository, reservationRepository);
+    }
+
+    @Test
+    void rejectsMissingDatesWhenSearchingForAvailableRooms() {
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> reservationService.findAvailableRooms(null, LocalDate.parse("2026-06-12")));
 
         assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
         verifyNoInteractions(roomRepository, reservationRepository);
@@ -108,6 +120,52 @@ class ReservationServiceImplTest {
 
         assertEquals(LocalDate.parse("2027-06-12"), recommendation.get().getCheckin());
         assertEquals(LocalDate.parse("2027-06-14"), recommendation.get().getCheckout());
+    }
+
+    @Test
+    void returnsOnlyRoomsWithoutOverlappingReservations() {
+        RoomEntity reservedRoom = room(12L);
+        RoomEntity availableRoom = room(13L);
+        ReservationEntity reservation = new ReservationEntity(
+                LocalDate.parse("2027-06-10"), LocalDate.parse("2027-06-12"), reservedRoom);
+        when(reservationRepository.findByCheckinLessThanAndCheckoutGreaterThan(
+                LocalDate.parse("2027-06-12"), LocalDate.parse("2027-06-10")))
+                .thenReturn(Collections.singletonList(reservation));
+        when(roomRepository.findAll()).thenReturn(Arrays.asList(reservedRoom, availableRoom));
+
+        List<RoomEntity> availableRooms = reservationService.findAvailableRooms(
+                LocalDate.parse("2027-06-10"), LocalDate.parse("2027-06-12"));
+
+        assertEquals(Collections.singletonList(availableRoom), availableRooms);
+    }
+
+    @Test
+    void skipsOverlappingRangesWhenRecommendingDates() {
+        RoomEntity room = room(12L);
+        ReservationEntity reservation = new ReservationEntity(
+                LocalDate.parse("2027-06-12"), LocalDate.parse("2027-06-14"), room);
+        when(roomRepository.findAll()).thenReturn(Collections.singletonList(room));
+        when(reservationRepository.findByCheckinLessThanAndCheckoutGreaterThan(any(), any()))
+                .thenReturn(Collections.singletonList(reservation),
+                        Collections.singletonList(reservation), Collections.emptyList());
+
+        Optional<DateRangeRecommendation> recommendation = reservationService.findRecommendedDates(
+                LocalDate.parse("2027-06-10"), LocalDate.parse("2027-06-12"));
+
+        assertEquals(LocalDate.parse("2027-06-14"), recommendation.get().getCheckin());
+        assertEquals(LocalDate.parse("2027-06-16"), recommendation.get().getCheckout());
+        verify(reservationRepository, org.mockito.Mockito.times(3))
+                .findByCheckinLessThanAndCheckoutGreaterThan(any(), any());
+    }
+
+    @Test
+    void returnsNoRecommendationWhenThereAreNoRooms() {
+        when(roomRepository.findAll()).thenReturn(Collections.emptyList());
+
+        Optional<DateRangeRecommendation> recommendation = reservationService.findRecommendedDates(
+                LocalDate.parse("2027-06-10"), LocalDate.parse("2027-06-12"));
+
+        assertFalse(recommendation.isPresent());
     }
 
     private ReservationRequest request(Long roomId, String checkin, String checkout) {

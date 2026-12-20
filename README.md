@@ -52,6 +52,16 @@ In PowerShell, run `./mvnw.cmd '-Dexec.skip=true' package` in place of the Maven
 
 Once the server is running, open [http://localhost:8080](http://localhost:8080).
 
+## Testing
+
+Run the backend unit and repository tests from the project root:
+
+```bash
+./mvnw -Dexec.skip=true test
+```
+
+In PowerShell, use `./mvnw.cmd '-Dexec.skip=true' test`.
+
 ## Architecture
 
 The Angular frontend is packaged with the Spring Boot application and served from the same origin. The UI calls the REST API for booking operations and the welcome message and timezone data.
