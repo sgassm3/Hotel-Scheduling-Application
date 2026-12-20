@@ -149,7 +149,7 @@ body {
 
 /* line 2, ../../../components/sass/modules/_intro.scss */
 header .fullheight {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), url("images/hotel/splash_hotelphoto.jpg");
+  background: linear-gradient(to bottom, rgba(58, 63, 144, 0.58), rgba(58, 63, 144, 0.12)), url("images/hotel/splash_hotelphoto.jpg");
   background-repeat: no-repeat;
   background-position: center center;
   -webkit-background-size: cover;
@@ -253,7 +253,7 @@ header #nav .navbar .brand {
   font-weight: 600;
   text-align: center;
   text-transform: uppercase;
-  background: #DF4848;
+  background: #3a3f90;
 }
 
 /* line 17, ../../../components/sass/modules/_nav.scss */
@@ -264,6 +264,11 @@ header #nav .navbar .brand a {
   display: inline-block;
   padding: 10px;
   font-size: 1.5em;
+}
+
+header #nav .navbar > div h2 {
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 650px) {
@@ -308,7 +313,7 @@ header #nav .navbar ul li a {
 
 /* line 55, ../../../components/sass/modules/_nav.scss */
 header #nav .navbar ul li a:hover {
-  background-color: #EFC94C;
+  background-color: #b5b7e1;
   color: #063642;
 }
 
@@ -344,7 +349,7 @@ header #nav .navbar ul li a:hover {
 
 /* line 75, ../../../components/sass/modules/_nav.scss */
 header #nav .navbar ul li a.active {
-  background-color: #DF4848;
+  background-color: #3a3f90;
   color: #FFFFFF;
 }
 
@@ -352,9 +357,10 @@ header #nav .navbar ul li a.active {
 #welcome {
   background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2VmYzk0YyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyN2EzZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
   background-size: 100%;
-  background-image: -moz-linear-gradient(top, #efc94c, #e27a3f);
-  background-image: -webkit-linear-gradient(top, #efc94c, #e27a3f);
-  background-image: linear-gradient(to bottom, #efc94c, #e27a3f);
+  background-image: -moz-linear-gradient(top, #3a3f90, #37699a);
+  background-image: -webkit-linear-gradient(top, #3a3f90, #37699a);
+  background-image: linear-gradient(to bottom, #3a3f90, #37699a);
+  color: #FFFFFF;
 }
 
 /* line 4, ../../../components/sass/modules/_welcome.scss */
@@ -393,8 +399,21 @@ header #nav .navbar ul li a.active {
 #welcome h1 {
   font-weight: normal;
   line-height: 100%;
-  color: #a24a19;
+  color: #FFFFFF;
   padding: 10px 0;
+}
+
+#welcome label {
+  color: #FFFFFF;
+}
+
+#welcome h1, #welcome label, #welcome p, #welcome strong, #welcome td {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+#welcome .table td, #welcome .table td strong {
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 /* line 22, ../../../components/sass/_mixins.scss */
@@ -583,7 +602,7 @@ header #nav .navbar ul li a.active {
 
 /* line 3, ../../../components/sass/modules/_dining.scss */
 #dining h1, #dining h2 {
-  color: #DF4848;
+  color: #3a3f90;
   padding: 10px 0;
 }
 
@@ -628,7 +647,7 @@ header #nav .navbar ul li a.active {
   #dining section h2 {
     font-size: 1.2em;
     line-height: 120%;
-    color: #CD0069;
+    color: #3a3f90;
   }
 
   /* line 35, ../../../components/sass/modules/_dining.scss */
@@ -650,18 +669,19 @@ header #nav .navbar ul li a.active {
   padding-left: 9.16667%;
   padding-right: 9.16667%;
   text-align: center;
-  border-top: 1px solid #DF4848;
-  border-bottom: 1px solid #DF4848;
+  border-top: 1px solid #3a3f90;
+  border-bottom: 1px solid #3a3f90;
 }
 
 /* line 1, ../../../components/sass/modules/_hotelinfo.scss */
 #hotelinfo {
   background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzNhM2Y5MCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzQ1YjI5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
   background-size: 100%;
-  background-image: -moz-linear-gradient(top, #3a3f90, #45b29d);
-  background-image: -webkit-linear-gradient(top, #3a3f90, #45b29d);
-  background-image: linear-gradient(to bottom, #3a3f90, #45b29d);
+  background-image: -moz-linear-gradient(top, #37699a, #45b29d);
+  background-image: -webkit-linear-gradient(top, #37699a, #45b29d);
+  background-image: linear-gradient(to bottom, #37699a, #45b29d);
   color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 /* line 5, ../../../components/sass/modules/_hotelinfo.scss */
@@ -749,7 +769,7 @@ header #nav .navbar ul li a.active {
 
 /* line 58, ../../../components/sass/modules/_hotelinfo.scss */
 #hotelinfo #usefulinfo section#arrivalinfo ul li strong {
-  color: #EFC94C;
+  color: #b5b7e1;
 }
 
 /* line 62, ../../../components/sass/modules/_hotelinfo.scss */
@@ -841,7 +861,7 @@ header #nav .navbar ul li a.active {
 
 /* line 29, ../../../components/sass/modules/_rooms.scss */
 #rooms .room .content h1 {
-  color: #DF4848;
+  color: #3a3f90;
 }
 
 /* line 22, ../../../components/sass/_mixins.scss */
