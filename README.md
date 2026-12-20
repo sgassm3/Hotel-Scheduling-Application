@@ -4,6 +4,8 @@ A full stack hotel booking demo built with Angular and Spring Boot. The applicat
 
 ![The Skyler Inn homepage with its bilingual welcome message and booking form](docs/images/skyler-inn-homepage.png)
 
+[▶ Watch the Skyler Inn demo video on YouTube](https://youtu.be/Eiy7-FUhvAQ)
+
 ## Features
 
 - Hotel landing page with room, dining, and amenities information
