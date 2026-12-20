@@ -449,6 +449,22 @@ header #nav .navbar ul li a.active {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
+#welcome .reservation-message {
+  margin: 14px auto 0;
+  padding: 12px 16px;
+  max-width: 40em;
+  color: #FFFFFF;
+  background: rgba(6, 54, 66, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+#welcome .reservation-message.error {
+  background: rgba(58, 63, 144, 0.75);
+}
+
 #Timezone .presentation {
   max-width: 46em;
   margin: 0 auto;

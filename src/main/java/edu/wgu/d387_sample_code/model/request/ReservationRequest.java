@@ -1,15 +1,21 @@
 package edu.wgu.d387_sample_code.model.request;
 
 import org.springframework.format.annotation.DateTimeFormat;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Positive;
 
 import java.time.LocalDate;
 
 public class ReservationRequest {
 
         private Long id;
+        @NotNull
+        @Positive
         private Long roomId;
+        @NotNull
         @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
         private LocalDate checkin;
+        @NotNull
         @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
         private LocalDate checkout;
 

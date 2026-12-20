@@ -66,18 +66,34 @@
 
               <div class="form-group">
                 <div class="col-offset-2 col-12">
-                  <button type="submit" class="btn btn-primary btn-lg"> Submit</button>
+                  <button type="submit" class="btn btn-primary btn-lg" [disabled]="searchPending">
+                    {{ searchPending ? 'Searching...' : 'Submit' }}
+                  </button>
                 </div>
               </div>
               </form>
+              <p *ngIf="searchMessage" class="reservation-message" [class.error]="searchError"
+                 [attr.role]="searchError ? 'alert' : 'status'">{{ searchMessage }}</p>
+              <p *ngIf="recommendationPending" class="reservation-message" role="status">
+                Looking for the next available dates...
+              </p>
+              <div *ngIf="recommendedDates" class="reservation-message date-recommendation" role="status">
+                <p>Try check-in {{ recommendedDates.checkin }} and check-out {{ recommendedDates.checkout }}.</p>
+                <button type="button" class="btn btn-primary" (click)="useRecommendedDates()">
+                  Search these dates
+                </button>
+              </div>
+              <p *ngIf="recommendationMessage" class="reservation-message" role="status">
+                {{ recommendationMessage }}
+              </p>
 
 
         </div>
       </div>
 
-      <h1>Available Rooms</h1>
+      <h1 *ngIf="rooms !== undefined">Available Rooms</h1>
 
-      <div class="row" *ngIf="rooms">
+      <div class="row" *ngIf="rooms && rooms.length > 0">
         <div class="col-12">
           <div class="table-responsive">
             <table class="table">
@@ -93,7 +109,7 @@
                   <strong>Price: {{room.priceEuro | currency: "EUR": 'symbol'}}</strong><br/>
                 </td>
                 <td>
-                  <button type="submit" class="btn btn-primary" (click)="reserveRoom(room.id)">Reserve</button>
+                  <button type="button" class="btn btn-primary" [disabled]="reservationPending" (click)="reserveRoom(room)">Reserve</button>
                 </td>
               </tr>
               </tbody>
@@ -101,6 +117,8 @@
           </div>
         </div>
       </div>
+      <p *ngIf="reservationMessage" class="reservation-message" [class.error]="reservationError"
+         [attr.role]="reservationError ? 'alert' : 'status'">{{ reservationMessage }}</p>
     </article>
   </div><!-- welcome -->
   <div class="scene" id="hotelinfo">

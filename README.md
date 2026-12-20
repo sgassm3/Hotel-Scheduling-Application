@@ -66,6 +66,7 @@ The backend exposes these application endpoints:
 | `GET` | `/api/welcome-messageFr` | French welcome message |
 | `GET` | `/api/Timezone` | Current Eastern, Mountain, and UTC times |
 | `GET` | `/room/reservation/v1` | Search available rooms |
+| `GET` | `/room/reservation/v1/recommended-dates` | Find the nearest available date range with the same stay length |
 | `POST` | `/room/reservation/v1` | Submit a reservation request |
 
 ## Project structure

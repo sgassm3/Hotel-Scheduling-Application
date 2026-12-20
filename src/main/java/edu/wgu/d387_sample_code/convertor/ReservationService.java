@@ -1,9 +1,13 @@
 package edu.wgu.d387_sample_code.convertor;
 
 import edu.wgu.d387_sample_code.entity.ReservationEntity;
-import org.springframework.stereotype.Service;
-
+import edu.wgu.d387_sample_code.entity.RoomEntity;
+import edu.wgu.d387_sample_code.model.request.ReservationRequest;
+import edu.wgu.d387_sample_code.model.response.DateRangeRecommendation;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
+
 
 /**
  * Project: D387 sample code
@@ -18,6 +22,10 @@ import java.util.List;
  */
 
 public interface ReservationService {
-    public ReservationEntity findLast();
-    public List<ReservationEntity> findAll();
+    ReservationEntity createReservation(ReservationRequest reservationRequest);
+
+    List<RoomEntity> findAvailableRooms(LocalDate checkin, LocalDate checkout);
+
+    Optional<DateRangeRecommendation> findRecommendedDates(LocalDate checkin, LocalDate checkout);
+
 }
