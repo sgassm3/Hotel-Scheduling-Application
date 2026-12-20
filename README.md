@@ -97,6 +97,30 @@ The backend exposes these application endpoints:
 | `GET` | `/room/reservation/v1/recommended-dates` | Find the nearest available date range with the same stay length |
 | `POST` | `/room/reservation/v1` | Submit a reservation request |
 
+### Example requests
+
+Search available rooms for a two-night stay. The response is a paged object; each room in `content` includes its `id`, room number, and price.
+
+```bash
+curl "http://localhost:8080/room/reservation/v1?checkin=2027-06-10&checkout=2027-06-12&page=0&size=10"
+```
+
+If the requested dates are fully booked, request the nearest available range with the same stay length:
+
+```bash
+curl "http://localhost:8080/room/reservation/v1/recommended-dates?checkin=2027-06-10&checkout=2027-06-12"
+```
+
+Create a reservation using a room `id` returned by the availability search:
+
+```bash
+curl -X POST "http://localhost:8080/room/reservation/v1" \
+  -H "Content-Type: application/json" \
+  -d '{"roomId":1,"checkin":"2027-06-10","checkout":"2027-06-12"}'
+```
+
+A successful reservation returns HTTP `201 Created` with the reservation ID and dates. If that room was booked by another request in the meantime, the API returns HTTP `409 Conflict`.
+
 ## Project structure
 
 - `src/main/UI` - Angular frontend
