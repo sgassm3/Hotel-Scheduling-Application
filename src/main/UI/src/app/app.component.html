@@ -18,9 +18,9 @@
     <nav id="nav" style="position: relative; top: 0; left: 0; bottom: auto; right: auto; width: 100%;">
       <div class="navbar">
         <div class="brand"><a href="/#welcome">The <span>Skyler Inn</span></a></div>
-        <div>
-          <h2>{{ welcomeMessageEn }}</h2>
-          <h2>{{ welcomeMessageFr }}</h2>
+        <div class="welcome-motto" aria-label="Hotel motto in English and French">
+          <p class="motto-line"><span class="language-label">EN</span><span>{{ welcomeMessageEn }}</span></p>
+          <p class="motto-line"><span class="language-label">FR</span><span>{{ welcomeMessageFr }}</span></p>
         </div>
       </div><!-- navbar -->
     </nav>
@@ -31,9 +31,11 @@
     <article class="content">
 
       <div class="scene" id="Timezone">
-        <h1>Join us for a live online presentation held at The Skyler Inn!</h1>
-
-        <h1>{{ timesConvert }}</h1>
+        <div class="presentation">
+          <h2>Live Online Presentation</h2>
+          <p>Join us at The Skyler Inn.</p>
+          <p class="presentation-times">{{ timesConvert }}</p>
+        </div>
       </div>
 
       <div class="row">

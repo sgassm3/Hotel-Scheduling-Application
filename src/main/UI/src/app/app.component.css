@@ -256,6 +256,32 @@ header #nav .navbar .brand {
   background: #3a3f90;
 }
 
+header #nav .navbar .welcome-motto {
+  width: 66.66667%;
+  float: left;
+  padding: 7px 2%;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+header #nav .navbar .welcome-motto .motto-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #FFFFFF;
+  font-size: 1.05em;
+  line-height: 1.4em;
+  padding-bottom: 3px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+header #nav .navbar .welcome-motto .language-label {
+  color: #b5b7e1;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  min-width: 20px;
+}
+
 /* line 17, ../../../components/sass/modules/_nav.scss */
 header #nav .navbar .brand a {
   color: #FFFFFF;
@@ -266,11 +292,6 @@ header #nav .navbar .brand a {
   font-size: 1.5em;
 }
 
-header #nav .navbar > div h2 {
-  color: #FFFFFF;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-}
-
 @media (max-width: 650px) {
   /* line 17, ../../../components/sass/modules/_nav.scss */
   header #nav .navbar .brand a {
@@ -279,7 +300,19 @@ header #nav .navbar > div h2 {
 
   /* line 27, ../../../components/sass/modules/_nav.scss */
   header #nav .navbar .brand a span {
-    display: none;
+    display: inline;
+  }
+
+  header #nav .navbar .brand {
+    width: 100%;
+    float: none;
+  }
+
+  header #nav .navbar .welcome-motto {
+    width: 100%;
+    float: none;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
   }
 }
 
@@ -414,6 +447,39 @@ header #nav .navbar ul li a.active {
 #welcome .table td, #welcome .table td strong {
   color: #FFFFFF;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+#Timezone .presentation {
+  max-width: 46em;
+  margin: 0 auto;
+  padding: 24px;
+  background: rgba(6, 54, 66, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+#Timezone h2 {
+  color: #FFFFFF;
+  font-size: 1.5em;
+  line-height: 120%;
+  padding-bottom: 6px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+#Timezone p {
+  color: #FFFFFF;
+  padding-bottom: 8px;
+}
+
+#Timezone .presentation-times {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  font-weight: 600;
 }
 
 /* line 22, ../../../components/sass/_mixins.scss */
