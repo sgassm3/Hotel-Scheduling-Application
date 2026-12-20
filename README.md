@@ -2,6 +2,8 @@
 
 A full stack hotel booking demo built with Angular and Spring Boot. The application presents a hotel website where visitors can search for rooms by check-in and check-out dates, view room prices in multiple currencies, and submit a reservation. It also displays welcome messages in English and French and shows the current time in Eastern, Mountain, and UTC time zones.
 
+![The Skyler Inn homepage with its bilingual welcome message and booking form](docs/images/skyler-inn-homepage.png)
+
 ## Features
 
 - Hotel landing page with room, dining, and amenities information
@@ -29,27 +31,39 @@ The GitHub Actions workflow in `.github/workflows/ci.yml` installs the Angular d
 
 - JDK 17
 - Node.js and npm
-- Angular CLI 14
 - Maven (or use the included Maven wrapper)
 
 Install the Angular dependencies and build the frontend:
 
 ```bash
 cd src/main/UI
-npm install
+npm ci
 npm run build
 ```
 
-From the project root, package and run the Spring Boot application:
+From the project root, package and run the Spring Boot application. The frontend is built separately above, so skip the Maven frontend execution when packaging:
 
 ```bash
-./mvnw package
+./mvnw -Dexec.skip=true package
 java -jar target/D387_sample_code-0.0.2-SNAPSHOT.jar
 ```
 
-On Windows, use `mvnw.cmd package` in place of `./mvnw package`.
+In PowerShell, run `./mvnw.cmd '-Dexec.skip=true' package` in place of the Maven wrapper command above.
 
 Once the server is running, open [http://localhost:8080](http://localhost:8080).
+
+## Architecture
+
+The Angular frontend is packaged with the Spring Boot application and served from the same origin. The UI calls the REST API for booking operations and the welcome message and timezone data.
+
+```mermaid
+flowchart LR
+    Browser[Browser] --> UI[Angular frontend]
+    UI --> API[Spring Boot REST API]
+    API --> Booking[Reservation service]
+    Booking --> DB[(H2 or MySQL)]
+    API --> Info[Welcome message and timezone services]
+```
 
 ## Docker
 
